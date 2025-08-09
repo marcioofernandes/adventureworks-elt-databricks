@@ -1,0 +1,110 @@
+models:
+  - name: stg_db_production_product
+    description: "Tabela de produtos, contendo informações detalhadas sobre cada item vendido pela Adventure Works."
+    columns:
+      - name: productid
+        description: "Chave primária para a tabela de produtos."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: product_name
+        description: "Nome do produto."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: productnumber
+        description: "Número de identificação único do produto."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: makeflag
+        description: "Flag que indica se o produto é fabricado internamente (1) ou comprado (0)."
+        data_type: boolean
+        quote: true
+
+      - name: finishedgoodsflag
+        description: "Flag que indica se o produto é um item vendável (1) ou um componente (0)."
+        data_type: boolean
+        quote: true
+
+      - name: color
+        description: "Cor do produto."
+        data_type: string
+        quote: true
+
+      - name: safetystocklevel
+        description: "Nível mínimo de estoque."
+        data_type: int
+        quote: true
+
+      - name: reorderpoint
+        description: "Nível de estoque que aciona um novo pedido."
+        data_type: int
+        quote: true
+
+      - name: standardcost
+        description: "Custo padrão do produto."
+        data_type: numeric
+        quote: true
+
+      - name: selling_price
+        description: "Preço de venda do produto."
+        data_type: numeric
+        quote: true
+
+      - name: size
+        description: "Tamanho do produto."
+        data_type: string
+        quote: true
+
+      - name: weight
+        description: "Peso do produto."
+        data_type: float
+        quote: true
+
+      - name: productsubcategoryid
+        description: "ID da subcategoria do produto. Chave estrangeira para a tabela ProductSubcategory."
+        data_type: int
+        quote: true
+
+      - name: productmodelid
+        description: "ID do modelo do produto. Chave estrangeira para a tabela ProductModel."
+        data_type: int
+        quote: true
+
+      - name: sellstartdate
+        description: "Data em que o produto se tornou disponível para venda."
+        data_type: timestamp
+        quote: true
+
+      - name: sellenddate
+        description: "Data em que o produto não estava mais disponível para venda."
+        data_type: timestamp
+        quote: true
+
+      - name: discontinueddate
+        description: "Data em que o produto foi descontinuado."
+        data_type: timestamp
+        quote: true
+
+      - name: productline
+        description: "Linha de produto (R = Road, M = Mountain, T = Touring, S = Standard)."
+        data_type: string
+        quote: true
+
+      - name: class
+        description: "Classe do produto (H = High, M = Medium, L = Low)."
+        data_type: string
+        quote: true
+
+      - name: style
+        description: "Estilo do produto (W = Womens, M = Mens, U = Universal)."
+        data_type: string
+        quote: true

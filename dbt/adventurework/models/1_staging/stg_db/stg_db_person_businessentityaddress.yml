@@ -1,0 +1,30 @@
+models:
+  - name: stg_db_person_businessentityaddress
+    description: "Tabela de associação que conecta entidades de negócios (pessoas, lojas) a seus endereços, especificando o tipo de endereço (ex: Casa, Faturamento)."
+    columns:
+      - name: businessentityid
+        description: "Chave estrangeira para a tabela Person. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: addressid
+        description: "Chave estrangeira para a tabela Address. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_person_address')
+              field: addressid
+        quote: true
+
+      - name: addresstypeid
+        description: "Chave estrangeira para a tabela AddressType. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_person_addresstype')
+              field: addresstypeid
+        quote: true

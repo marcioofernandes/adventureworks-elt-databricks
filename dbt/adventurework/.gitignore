@@ -1,0 +1,8 @@
+
+target/
+dbt_packages/
+logs/
+generate_models.sh
+dbt_internal_packages/
+.env
+.user.yml

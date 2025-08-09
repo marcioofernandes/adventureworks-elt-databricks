@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_store
+    description: "Dimensão de lojas (stores). Contém informações sobre cada loja e a chave do vendedor (salesperson) associado a ela."
+    columns:
+      - name: store_sk
+        description: "Chave substituta (surrogate key) para a dimensão de loja."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: store_id
+        description: "Chave de negócio (business key) da loja."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: store_name
+        description: "Nome da loja."
+        data_tests:
+          - not_null
+
+      - name: salespersonid
+        description: "Chave de negócio (business key) do vendedor associado à loja."
+
+      - name: sales_person_sk
+        description: "Chave substituta (surrogate key) do vendedor, referenciando dim_sales_person."
+        data_tests:
+          - relationships:
+              to: ref('dim_sales_person')
+              field: sales_person_sk

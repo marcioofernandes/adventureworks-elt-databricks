@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_credit_card
+    description: "Dimensão de Cartões de Crédito, contendo informações sobre cada cartão utilizado nas transações."
+    columns:
+      - name: credit_card_sk
+        description: "Chave substituta (surrogate key) para a dimensão de cartão de crédito."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: creditcard_id
+        description: "Chave de negócio (business key) do cartão de crédito."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: creditcard_name
+        description: "Bandeira do cartão de crédito (ex: Visa, MasterCard)."
+        data_tests:
+          - not_null
+
+      - name: creditcard_number
+        description: "Número do cartão de crédito. (Dado sensível, usualmente mascarado em produção)."
+        data_tests:
+          - not_null
+
+      - name: creditcard_expmonth
+        description: "Mês de expiração do cartão."
+
+      - name: creditcard_expyear
+        description: "Ano de expiração do cartão."

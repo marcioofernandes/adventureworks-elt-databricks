@@ -1,0 +1,4 @@
+FROM tecnativa/docker-socket-proxy:latest
+
+COPY haproxy.cfg .
+

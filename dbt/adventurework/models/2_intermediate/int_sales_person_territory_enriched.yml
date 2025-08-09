@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_sales_person_territory_enriched
+    description: Tabela intermediária que enriquece os dados de vendedores (SalesPerson) com informações de território (SalesTerritory), histórico de cotas de vendas (SalesPersonQuotaHistory) e dados pessoais (Person).
+    columns:
+      - name: businessentityid
+        description: Identificador único do vendedor.
+        tests:
+          - not_null
+          - unique
+
+      - name: sales_person_name
+        description: Nome completo do vendedor.
+
+      - name: territory_description
+        description: Descrição do território de vendas do vendedor.
+
+      - name: region_group
+        description: Região associada ao território.
+
+      - name: projected_sales_quota
+        description: Meta de vendas atual projetada para o vendedor.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: bonus
+        description: Bônus atual atribuído ao vendedor.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: commissionpct
+        description: Percentual de comissão do vendedor.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: salesytd
+        description: Vendas realizadas pelo vendedor no ano corrente (YTD).
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: saleslastyear
+        description: Vendas realizadas pelo vendedor no ano anterior.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: quotadate
+        description: Data da cota histórica registrada.
+
+      - name: historical_sales_quota
+        description: Valor histórico da meta de vendas registrada para a data correspondente.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Dimensão de Produtos. Contém todos os atributos descritivos de cada produto, incluindo categoria, custo, preço e status."
+    columns:
+      - name: product_sk
+        description: "Chave substituta (surrogate key) para a dimensão de produto."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: productid
+        description: "Chave de negócio (business key) do produto."
+        data_tests:
+          - not_null
+
+      - name: product_name
+        description: "Nome do produto."
+        data_tests:
+          - not_null
+
+      - name: productnumber
+        description: "Número de identificação único do produto."
+
+      - name: color
+        description: "Cor do produto. 'N/A' se não aplicável."
+
+      - name: product_standard_cost
+        description: "Custo padrão de fabricação ou compra do produto."
+
+      - name: suggested_price
+        description: "Preço de venda sugerido para o produto."
+
+      - name: profit_margin
+        description: "Margem de lucro bruta por unidade (suggested_price - product_standard_cost)."
+
+      - name: profit_margin_percentage
+        description: "Percentual da margem de lucro em relação ao preço de venda."
+
+      - name: size
+        description: "Tamanho do produto. 'N/A' se não aplicável."
+
+      - name: weight
+        description: "Peso do produto."
+
+      - name: class
+        description: "Classificação de preço do produto (High, Medium, Low)."
+
+      - name: product_gender
+        description: "Gênero para o qual o produto é destinado (Universal, Mens, Womens)."
+
+      - name: product_subcategory
+        description: "Nome da subcategoria do produto."
+
+      - name: product_category
+        description: "Nome da categoria do produto."
+
+      - name: sellstartdate
+        description: "Data em que o produto se tornou disponível para venda."
+
+      - name: sellenddate
+        description: "Data em que o produto deixou de ser vendido."
+
+      - name: discontinueddate
+        description: "Data em que o produto foi descontinuado do catálogo."
+
+      - name: product_status
+        description: "Status atual do produto (Available, Obsolete, Discontinued)."
+        data_tests:
+          - accepted_values:
+              values: ['Available', 'Obsolete', 'Discontinued', 'Not_Available']

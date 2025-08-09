@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_compare_salesorderdetail_sources
+    description: >
+      Modelo intermediário que consolida os dados de detalhes de pedidos (SalesOrderDetail) vindos de duas fontes:
+      banco de dados relacional (stg_db_sales_salesorderdetail) e API externa (stg_api_salesorderdetail).
+      Ele unifica os registros de ambas as fontes e remove duplicatas, permitindo análise integrada e detecção de inconsistências.
+
+    columns:
+      - name: salesorderid
+        description: ID do pedido de venda.
+        tests:
+          - not_null
+
+      - name: salesorderdetailid
+        description: ID do detalhe do pedido de venda.
+        tests:
+          - not_null
+
+
+      - name: carriertrackingnumber
+        description: Número de rastreamento da transportadora associado ao pedido.
+
+      - name: orderqty
+        description: Quantidade de itens no pedido.
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: productid
+        description: ID do produto vendido.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_production_product')
+              field: productid
+
+
+      - name: specialofferid
+        description: ID da oferta especial aplicada ao item, se houver.
+
+      - name: unitprice
+        description: Preço unitário do item.
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: unitpricediscount
+        description: Desconto aplicado sobre o preço unitário.
+
+      - name: linetotal
+        description: Total da linha calculado (preço * quantidade - desconto).
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'

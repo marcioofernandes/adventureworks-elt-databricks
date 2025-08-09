@@ -1,0 +1,44 @@
+
+# Diretórios que geram arquivos em tempo de execução
+logs/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Arquivos e pastas do sistema
+.DS_Store
+.env
+*.env
+*.log
+
+# Diretórios do Python/Virtualenv
+.venv/
+env/
+venv/
+
+# Diretórios ocultos do Meltano
+.meltano/
+
+# Diretórios de build e cache
+build/
+dist/
+.eggs/
+*.egg-info/
+.cache/
+coverage/
+node_modules/
+
+# Arquivos de IDEs
+.vscode/
+.idea/
+
+# Dados processados
+data/
+*.parquet
+*.csv
+*.json
+
+# Arquivos temporários
+*.swp
+*.tmp

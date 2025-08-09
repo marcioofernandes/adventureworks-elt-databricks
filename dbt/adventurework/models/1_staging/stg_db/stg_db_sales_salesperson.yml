@@ -1,0 +1,45 @@
+models:
+  - name: stg_db_sales_salesperson
+    description: "Tabela com informações sobre os vendedores da Adventure Works."
+    columns:
+      - name: businessentityid
+        description: "Chave primária e estrangeira para a tabela Person. Identifica o vendedor."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_db_person_person')
+              field: businessentityid
+        quote: true
+
+      - name: territoryid
+        description: "Chave estrangeira para o território de vendas onde o vendedor atua."
+        data_type: int
+
+        quote: true
+
+      - name: salesquota
+        description: "Meta de vendas trimestral para o vendedor."
+        data_type: numeric
+        quote: true
+
+      - name: bonus
+        description: "Bônus recebido por atingir a meta de vendas."
+        data_type: float
+        quote: true
+
+      - name: commissionpct
+        description: "Percentual de comissão sobre as vendas."
+        data_type: float
+        quote: true
+
+      - name: salesytd
+        description: "Vendas acumuladas no ano (Year-to-Date)."
+        data_type: numeric
+        quote: true
+
+      - name: saleslastyear
+        description: "Vendas totais no ano anterior."
+        data_type: numeric
+        quote: true

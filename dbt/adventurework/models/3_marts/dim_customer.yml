@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Dimensão de Clientes. Contém informações consolidadas e descritivas sobre cada cliente, seja ele uma pessoa física ou uma loja. Os dados são enriquecidos com informações de contato, endereço e tipo de cliente."
+    columns:
+      - name: customer_sk
+        description: "Chave substituta (surrogate key) para a dimensão de cliente, garantindo unicidade na tabela de dimensão."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customerid
+        description: "Chave de negócio (business key) do cliente, originária do sistema fonte."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: personid
+        description: "Identificador da pessoa física associada ao cliente. Nulo para clientes que são lojas."
+
+      - name: storeid
+        description: "Identificador da loja associada ao cliente. Nulo para clientes pessoa física."
+
+      - name: customer_name
+        description: "Nome completo do cliente (se pessoa física) ou nome da loja."
+        data_tests:
+          - not_null
+
+      - name: customer_type
+        description: "Classificação do cliente: 'cliente loja', 'cliente pessoa fisica' ou 'cliente misto'."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['cliente loja', 'cliente pessoa fisica', 'cliente misto']
+
+      - name: customer_email
+        description: "Endereço de e-mail do cliente (quando pessoa física)."
+
+      - name: phonenumber
+        description: "Número de telefone do cliente (quando pessoa física)."
+
+      - name: addressline1
+        description: "Primeira linha do endereço do cliente."
+
+      - name: addressline2
+        description: "Segunda linha do endereço do cliente (complemento)."
+
+      - name: city
+        description: "Cidade do endereço do cliente."
+
+      - name: state_province_name
+        description: "Nome do estado ou província do endereço do cliente."
+
+      - name: country_name
+        description: "Nome do país do endereço do cliente."
+
+      - name: postalcode
+        description: "Código postal do endereço do cliente."
+
+      - name: store_name
+        description: "Nome da loja associada ao cliente. Preenchido mesmo quando o cliente principal é uma pessoa física que comprou em uma loja."

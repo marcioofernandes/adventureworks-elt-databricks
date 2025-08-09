@@ -1,0 +1,44 @@
+models:
+  - name: stg_db_person_address
+    description: "Informações de endereço para clientes, funcionários e fornecedores."
+    columns:
+      - name: addressid
+        description: "Chave primária para registros de endereço."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: addressline1
+        description: "Primeira linha de endereço."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: addressline2
+        description: "Segunda linha de endereço."
+        data_type: string
+        quote: true
+
+      - name: city
+        description: "Cidade"
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: stateprovinceid
+        description: "Número de identificação único para o estado ou província. Chave estrangeira para a tabela StateProvince"
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: postalcode
+        description: "Código Postal"
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

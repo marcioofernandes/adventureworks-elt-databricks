@@ -1,0 +1,88 @@
+version: 1
+send_anonymous_usage_stats: true
+project_id: tap-adventureworkdb
+default_environment: test
+venv:
+  backend: uv
+environments:
+- name: test
+  config:
+    destination_path: $TARGET_JSONL_DESTINATION_PATH/
+plugins:
+  extractors:
+  - name: tap-mssql
+    variant: buzzcutnorman
+    pip_url: git+https://github.com/BuzzCutNorman/tap-mssql.git
+    config:
+      dialect: mssql
+      driver_type: pymssql
+
+    # TODO: Declare streams to extract here:
+    select:
+    - Sales-Currency.*
+    - Sales-Customer.*
+    - Sales-CountryRegionCurrency.*
+    - Sales-CreditCard.*
+    - Sales-CurrencyRate.*
+    - Sales-PersonCreditCard.*
+    - Sales-SalesOrderDetail.*
+    - Sales-SalesOrderHeader.*
+    - Sales-SalesOrderHeaderSalesReason.*
+    - Sales-SalesPerson.*
+    - Sales-SalesPersonQuotaHistory.*
+    - Sales-SalesReason.*
+    - Sales-SalesTaxRate.*
+    - Sales-SalesTerritory.*
+    - Sales-SalesTerritoryHistory.*
+    - Sales-ShoppingCartItem.*
+    - Sales-SpecialOffer.*
+    - Sales-SpecialOfferProduct.*
+    - Sales-Store.*
+
+    - HumanResources-Department.*
+    - HumanResources-Employee.*
+    - HumanResources-EmployeeDepartmentHistory.*
+    - HumanResources-EmployeePayHistory.*
+    - HumanResources-JobCandidate.*
+    - HumanResources-Shift.*
+
+    - Person-Address.*
+    - Person-AddressType.*
+    - Person-BusinessEntity.*
+    - Person-BusinessEntityAddress.*
+    - Person-BusinessEntityContact.*
+    - Person-ContactType.*
+    - Person-CountryRegion.*
+    - Person-EmailAddress.*
+    - Person-Person.*
+    - Person-PersonPhone.*
+    - Person-PhoneNumberType.*
+    - Person-StateProvince.*
+
+    - Production-BillOfMaterials.*
+    - Production-Location.*
+    - Production-Product.*
+    - Production-ProductCategory.*
+    - Production-ProductCostHistory.*
+    - Production-ProductDescription.*
+    - Production-ProductListPriceHistory.*
+    - Production-ProductSubcategory.*
+    - Production-TransactionHistory.*
+    - Production.ProductModelProductDescriptionCulture.*
+    - Production.ProductModel.*
+    - Production.Culture.*
+
+    - Purchasing-ProductVendor.*
+    - Purchasing-PurchaseOrderDetail.*
+    - Purchasing-PurchaseOrderHeader.*
+    - Purchasing-Vendor.*
+    - Purchasing-ShipMethod.*
+
+
+  loaders:
+
+  - name: target-parquet
+    variant: automattic
+    pip_url: git+https://github.com/Automattic/target-parquet.git
+    config:
+      destination_path: ../data/extracted_from_db

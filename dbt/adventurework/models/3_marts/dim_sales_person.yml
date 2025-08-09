@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_sales_person
+    description: "Dimensão de vendedores, contendo informações sobre cada vendedor e seu território de vendas."
+    columns:
+      - name: sales_person_sk
+        description: "Chave substituta (surrogate key) para a dimensão de vendedor."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: person_id
+        description: "Identificador do vendedor."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sales_person_name
+        description: "Nome completo do vendedor."
+        data_tests:
+          - not_null
+
+      - name: person_firstname
+        description: "Primeiro nome do vendedor."
+
+      - name: person_lastname
+        description: "Sobrenome do vendedor."
+
+      - name: sales_quota
+        description: "Meta de vendas projetada para o vendedor."
+
+      - name: bonus
+        description: "Bônus do vendedor."
+
+      - name: commission
+        description: "Comissão do vendedor."
+
+      - name: sales_ytd
+        description: "Vendas do vendedor no ano corrente."
+
+      - name: sales_last_year
+        description: "Vendas do vendedor no ano anterior."
+

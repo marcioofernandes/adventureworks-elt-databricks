@@ -1,0 +1,18 @@
+ARG AIRFLOW_IMAGE=apache/airflow:2.11.0-python3.12
+FROM ${AIRFLOW_IMAGE}
+
+USER root
+RUN apt-get update && \
+    apt-get install -y curl unzip && \
+    rm -rf /var/lib/apt/lists/*
+
+# Instalar a CLI moderna do Databricks (via script oficial)
+RUN curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+COPY requirements.txt /requirements.txt
+
+USER airflow
+RUN pip install --no-cache-dir -r /requirements.txt
+
+
+

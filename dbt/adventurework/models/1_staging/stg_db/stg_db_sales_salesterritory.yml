@@ -1,0 +1,55 @@
+models:
+  - name: stg_db_sales_salesterritory
+    description: "Tabela de territórios de vendas."
+    columns:
+      - name: territoryid
+        description: "Chave primária para a tabela de territórios."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: territory_description
+        description: "Nome do território de vendas."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: countryregioncode
+        description: "Chave estrangeira para a tabela CountryRegion."
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_person_countryregion')
+              field: countryregioncode
+        quote: true
+
+      - name: region_group
+        description: "Grupo geográfico ao qual o território pertence (ex: North America, Europe)."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: salesytd
+        description: "Vendas acumuladas no ano (Year-to-Date)."
+        data_type: numeric
+        quote: true
+
+      - name: saleslastyear
+        description: "Vendas totais no ano anterior."
+        data_type: numeric
+        quote: true
+
+      - name: costytd
+        description: "Custos acumulados no ano (Year-to-Date)."
+        data_type: numeric
+        quote: true
+
+      - name: costlastyear
+        description: "Custos totais no ano anterior."
+        data_type: numeric
+        quote: true

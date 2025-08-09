@@ -1,0 +1,8 @@
+# Airflow Core + Providers
+apache-airflow-providers-docker  # Se usar DockerOperator
+apache-airflow-providers-cncf-kubernetes  # Se usar KubernetesPodOperator
+
+
+# Utilitários
+python-dotenv # Gerenciamento de variáveis de ambiente (recomendado)
+

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimensão de data customizada. Contém uma linha para cada dia em um intervalo pré-definido e vários atributos de data úteis para análise temporal. Esta tabela é o pilar para análises de séries temporais."
+    columns:
+      - name: date_key
+        description: "Chave substituta (surrogate key) para a data, no formato de inteiro YYYYMMDD. É a chave primária desta tabela."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_date_alternate_key
+        description: "A data completa (ex: '2024-01-15'). É a chave natural da tabela."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: day_number_of_week
+        description: "Número do dia da semana (ex: 1 para Domingo, 2 para Segunda... 7 para Sábado)."
+        data_tests:
+          - not_null
+
+      - name: day_name_of_week
+        description: "Nome do dia da semana (ex: 'Sunday', 'Monday')."
+        data_tests:
+          - not_null
+
+      - name: day_number_of_month
+        description: "Número do dia no mês (1-31)."
+        data_tests:
+          - not_null
+
+      - name: day_number_of_year
+        description: "Número do dia no ano (1-366)."
+        data_tests:
+          - not_null
+
+      - name: week_number_of_year
+        description: "Número da semana no ano."
+        data_tests:
+          - not_null
+
+      - name: month_number_of_year
+        description: "Número do mês no ano (1-12)."
+        data_tests:
+          - not_null
+
+      - name: month_name
+        description: "Nome do mês (ex: 'January', 'February')."
+        data_tests:
+          - not_null
+
+      - name: calendar_quarter
+        description: "Trimestre do ano calendário (1-4)."
+        data_tests:
+          - not_null
+
+      - name: calendar_year
+        description: "Ano calendário (ex: 2024)."
+        data_tests:
+          - not_null
+
+      - name: calendar_semester
+        description: "Semestre do ano calendário (1 ou 2)."
+        data_tests:
+          - not_null

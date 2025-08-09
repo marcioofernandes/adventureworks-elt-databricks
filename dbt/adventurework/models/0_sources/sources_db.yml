@@ -1,0 +1,916 @@
+version: 2
+
+sources:
+  - name: dev_marcio_fernandes
+    tables:
+      - name: raw_db_person_address
+        description: "Contém informações de endereço para pessoas e empresas. Essencial para dados de localização de clientes e fornecedores."
+        columns:
+          - name: addressid
+            data_type: bigint
+            description: "Identificador único para cada registro de endereço."
+          - name: addressline1
+            data_type: string
+            description: "Primeira linha do endereço."
+          - name: addressline2
+            data_type: string
+            description: "Segunda linha do endereço, se aplicável."
+          - name: city
+            data_type: string
+            description: "Cidade do endereço."
+          - name: stateprovinceid
+            data_type: bigint
+            description: "Identificador da província ou estado."
+          - name: postalcode
+            data_type: string
+            description: "Código postal do endereço."
+          - name: spatiallocation
+            data_type: string
+            description: "Dados de localização espacial (geográficos)."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_addresstype
+        description: "Tipos de endereço, como 'Home', 'Work', 'Billing', 'Shipping'. Útil para categorizar e filtrar endereços."
+        columns:
+          - name: addresstypeid
+            data_type: bigint
+            description: "Identificador único para cada tipo de endereço."
+          - name: name
+            data_type: string
+            description: "Nome do tipo de endereço."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_businessentity
+        description: "Representa uma pessoa ou organização no sistema. Essencial para vincular informações de contato, endereço e outras entidades."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_businessentityaddress
+        description: "Associa entidades de negócio a endereços e tipos de endereço. Permite que uma entidade tenha múltiplos endereços para diferentes propósitos."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+          - name: addressid
+            data_type: bigint
+          - name: addresstypeid
+            data_type: bigint
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string
+
+      - name: raw_db_person_businessentitycontact
+        description: "Associa entidades de negócio a pessoas e tipos de contato. Essencial para gerenciar múltiplos contatos para uma entidade."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: personid
+            data_type: bigint
+            description: "Identificador único para a pessoa associada à entidade de negócio."
+          - name: contacttypeid
+            data_type: bigint
+            description: "Identificador único para o tipo de contato."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_contacttype
+        description: "Tipos de contato, como 'Telefone', 'Email', 'Fax'. Útil para categorizar e filtrar informações de contato."
+        columns:
+          - name: contacttypeid
+            data_type: bigint
+            description: "Identificador único para cada tipo de contato."
+          - name: name
+            data_type: string
+            description: "Nome do tipo de contato."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_countryregion #sim
+        description: "Contém informações sobre países e regiões. Essencial para dados geográficos e segmentação de mercado."
+        columns:
+          - name: countryregioncode
+            data_type: string
+            description: "Código do país ou região."
+          - name: name
+            data_type: string
+            description: "Nome do país ou região."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_emailaddress
+        description: "Contém endereços de e-mail para entidades de negócio. Essencial para comunicação e marketing."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: emailaddressid
+            data_type: bigint
+          - name: emailaddress
+            data_type: string
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_person #sim
+        description: "Contém informações detalhadas sobre pessoas, incluindo nomes e tipos de pessoa. Essencial para identificar e categorizar indivíduos."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: persontype
+            data_type: string
+            description: "Tipo de pessoa (ex: 'EM' para funcionário, 'VC' para fornecedor, 'SC' para cliente de loja)."
+          - name: namestyle
+            data_type: boolean
+            description: "Indica se o nome é ocidental (0) ou oriental (1)."
+          - name: title
+            data_type: string
+            description: "Título da pessoa (ex: 'Sr.', 'Sra.', 'Dr.')."
+          - name: firstname
+            data_type: string
+            description: "Primeiro nome da pessoa."
+          - name: middlename
+            data_type: string
+            description: "Nome do meio da pessoa."
+          - name: lastname
+            data_type: string
+            description: "Sobrenome da pessoa."
+          - name: suffix
+            data_type: string
+            description: "Sufixo do nome (ex: 'Jr.', 'Sr.')."
+          - name: emailpromotion
+            data_type: bigint
+            description: "Indica se a pessoa aceita promoções por e-mail (0=não, 1=sim, 2=sim para parceiros)."
+          - name: additionalcontactinfo
+            data_type: string
+          - name: demographics
+            data_type: string
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_personphone #sim
+        description: "Associa pessoas a números de telefone e tipos de telefone. Essencial para gerenciar múltiplos números de telefone para uma pessoa."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: phonenumber
+            data_type: string
+            description: "Número de telefone da pessoa."
+          - name: phonenumbertypeid
+            data_type: bigint
+            description: "Identificador único para o tipo de número de telefone."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_phonenumbertype
+        description: "Tipos de número de telefone, como 'Celular', 'Casa', 'Trabalho'. Útil para categorizar e filtrar informações de contato."
+        columns:
+          - name: phonenumbertypeid
+            data_type: bigint
+            description: "Identificador único para cada tipo de número de telefone."
+          - name: name
+            data_type: string
+            description: "Nome do tipo de número de telefone."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_person_stateprovince #sim
+        description: "Contém informações sobre estados e províncias. Essencial para dados geográficos e segmentação de mercado."
+        columns:
+          - name: stateprovinceid
+            data_type: bigint
+            description: "Identificador único para cada estado ou província."
+          - name: stateprovincecode
+            data_type: string
+            description: "Código do estado ou província."
+          - name: countryregioncode
+            data_type: string
+            description: "Código do país ou região ao qual o estado/província pertence."
+          - name: isonlystateprovinceflag
+            data_type: boolean
+            description: "Indica se o estado/província é o único dentro de sua região."
+          - name: name
+            data_type: string
+            description: "Nome do estado ou província."
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador do território de vendas associado."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_billofmaterials
+        description: "Lista de materiais para produtos manufaturados, detalhando os componentes necessários para cada produto. Essencial para planejamento de produção e cálculo de custos."
+        columns:
+          - name: billofmaterialsid
+            data_type: bigint
+            description: "Identificador único para cada lista de materiais."
+          - name: productassemblyid
+            data_type: bigint
+            description: "Identificador do produto montado."
+          - name: componentid
+            data_type: bigint
+            description: "Identificador do componente."
+          - name: startdate
+            data_type: string
+            description: "Data de início da validade da lista de materiais."
+          - name: enddate
+            data_type: string
+            description: "Data de término da validade da lista de materiais."
+          - name: unitmeasurecode
+            data_type: string
+            description: "Código da unidade de medida do componente."
+          - name: bomlevel
+            data_type: bigint
+            description: "Nível da lista de materiais (hierarquia)."
+          - name: perassemblyqty
+            data_type: double
+            description: "Quantidade do componente por montagem."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_location
+        description: "Locais de armazenamento de produtos e componentes. Essencial para gerenciamento de estoque e logística."
+        columns:
+          - name: locationid
+            data_type: bigint
+            description: "Identificador único para cada local."
+          - name: name
+            data_type: string
+            description: "Nome do local."
+          - name: costrate
+            data_type: double
+            description: "Taxa de custo associada ao local."
+          - name: availability
+            data_type: double
+            description: "Disponibilidade do local."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_product #sim
+        description: "Informações detalhadas sobre cada produto, incluindo nome, número do produto, custo, preço de lista e características físicas. Essencial para gerenciamento de catálogo e análise de produtos."
+        columns:
+          - name: productid
+            data_type: bigint
+            description: "Identificador único para cada produto."
+          - name: name
+            data_type: string
+            description: "Nome do produto."
+          - name: productnumber
+            data_type: string
+            description: "Número do produto."
+          - name: makeflag
+            data_type: boolean
+            description: "Indica se o produto é fabricado internamente (TRUE) ou comprado (FALSE)."
+          - name: finishedgoodsflag
+            data_type: boolean
+            description: "Indica se o produto é um bem acabado (TRUE) ou um componente (FALSE)."
+          - name: color
+            data_type: string
+            description: "Cor do produto."
+          - name: safetystocklevel
+            data_type: bigint
+            description: "Nível de estoque de segurança para o produto."
+          - name: reorderpoint
+            data_type: bigint
+            description: "Ponto de reabastecimento para o produto."
+          - name: standardcost
+            data_type: double
+            description: "Custo padrão do produto."
+          - name: listprice
+            data_type: double
+            description: "Preço de lista do produto."
+          - name: size
+            data_type: string
+            description: "Tamanho do produto."
+          - name: sizeunitmeasurecode
+            data_type: string
+            description: "Código da unidade de medida para o tamanho do produto."
+          - name: weightunitmeasurecode
+            data_type: string
+            description: "Código da unidade de medida para o peso do produto."
+          - name: weight
+            data_type: double
+            description: "Peso do produto."
+          - name: daystomanufacture
+            data_type: bigint
+            description: "Número de dias necessários para fabricar o produto."
+          - name: productline
+            data_type: string
+            description: "Linha de produto (ex: 'R' para Road, 'M' para Mountain, 'T' para Touring, 'S' para Standard)."
+          - name: class
+            data_type: string
+            description: "Classe do produto (ex: 'H' para High, 'M' para Medium, 'L' para Low)."
+          - name: style
+            data_type: string
+            description: "Estilo do produto (ex: 'W' para Women's, 'M' para Men's, 'U' para Universal)."
+          - name: productsubcategoryid
+            data_type: bigint
+            description: "Identificador da subcategoria do produto."
+          - name: productmodelid
+            data_type: bigint
+            description: "Identificador do modelo do produto."
+          - name: sellstartdate
+            data_type: string
+            description: "Data de início da venda do produto."
+          - name: sellenddate
+            data_type: string
+            description: "Data de término da venda do produto."
+          - name: discontinueddate
+            data_type: string
+            description: "Data em que o produto foi descontinuado."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_productcategory #sim
+        description: "Categorias de produtos, como 'Bikes', 'Components', 'Clothing', 'Accessories'. Essencial para organizar e analisar o portfólio de produtos."
+        columns:
+          - name: productcategoryid
+            data_type: bigint
+            description: "Identificador único para cada categoria de produto."
+          - name: name
+            data_type: string
+            description: "Nome da categoria de produto."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_productcosthistory
+        description: "Histórico de custos padrão de produtos. Essencial para rastrear a evolução dos custos de produção ao longo do tempo."
+        columns:
+          - name: productid
+            data_type: bigint
+            description: "Identificador do produto."
+          - name: startdate
+            data_type: string
+            description: "Data de início da validade do custo."
+          - name: enddate
+            data_type: string
+            description: "Data de término da validade do custo."
+          - name: standardcost
+            data_type: double
+            description: "Custo padrão do produto durante o período."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_productdescription
+        description: "Descrições detalhadas de produtos. Útil para fornecer informações adicionais sobre as características e usos dos produtos."
+        columns:
+          - name: productdescriptionid
+            description: "Identificador único para cada descrição de produto."
+            data_type: bigint
+          - name: description
+            data_type: string
+            description: "Texto descritivo do produto."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_productlistpricehistory
+        description: "Histórico de preços de lista de produtos. Essencial para rastrear a evolução dos preços de venda ao longo do tempo."
+        columns:
+          - name: productid
+            data_type: bigint
+            description: "Identificador do produto."
+          - name: startdate
+            data_type: string
+            description: "Data de início da validade do preço."
+          - name: enddate
+            data_type: string
+            description: "Data de término da validade do preço."
+          - name: listprice
+            data_type: double
+            description: "Preço de lista do produto durante o período."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_production_productsubcategory
+        description: "Subcategorias de produtos, como 'Mountain Bikes', 'Road Bikes', 'Touring Bikes'. Essencial para uma categorização mais granular dos produtos."
+        columns:
+          - name: productsubcategoryid
+            data_type: bigint
+            description: "Identificador único para cada subcategoria de produto."
+          - name: productcategoryid
+            data_type: bigint
+            description: "Identificador da categoria de produto à qual a subcategoria pertence."
+          - name: name
+            data_type: string
+            description: "Nome da subcategoria de produto."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_countryregioncurrency
+        description: "Associa países/regiões a moedas. Essencial para operações internacionais e conversão de moeda."
+        columns:
+          - name: countryregioncode
+            data_type: string
+            description: "Código do país ou região."
+          - name: currencycode
+            data_type: string
+            description: "Código da moeda associada ao país ou região."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_creditcard #sim
+        description: "Informações de cartões de crédito utilizados em transações. Essencial para processamento de pagamentos e auditoria financeira."
+        columns:
+          - name: creditcardid
+            data_type: bigint
+            description: "Identificador único para cada cartão de crédito."
+          - name: cardtype
+            data_type: string
+            description: "Tipo de cartão de crédito (ex: 'Visa', 'MasterCard')."
+          - name: cardnumber
+            data_type: string
+            description: "Número do cartão de crédito."
+          - name: expmonth
+            data_type: bigint
+            description: "Mês de expiração do cartão de crédito."
+          - name: expyear
+            data_type: bigint
+            description: "Ano de expiração do cartão de crédito."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_currency #sim
+        description: "Informações sobre moedas suportadas pelo sistema. Essencial para operações financeiras e conversão de moeda."
+        columns:
+          - name: currencycode
+            data_type: string
+            description: "Código da moeda (ex: 'USD', 'EUR')."
+          - name: name
+            data_type: string
+            description: "Nome da moeda (ex: 'Dólar Americano', 'Euro')."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_currencyrate #sim
+        description: "Taxas de câmbio entre diferentes moedas em datas específicas. Essencial para conversão de valores em transações internacionais."
+        columns:
+          - name: currencyrateid
+            data_type: bigint
+            description: "Identificador único para cada taxa de câmbio."
+          - name: currencyratedate
+            data_type: string
+            description: "Data da taxa de câmbio."
+          - name: fromcurrencycode
+            data_type: string
+            description: "Código da moeda de origem."
+          - name: tocurrencycode
+            data_type: string
+            description: "Código da moeda de destino."
+          - name: averagerate
+            data_type: double
+            description: "Taxa de câmbio média entre as duas moedas."
+          - name: endofdayrate
+            data_type: double
+            description: "Taxa de câmbio no final do dia."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_customer #sim
+        description: "Informações sobre clientes, incluindo IDs de pessoa, loja e território de vendas. Essencial para segmentação de clientes e análise de vendas."
+        columns:
+          - name: customerid
+            data_type: bigint
+            description: "Identificador único para cada cliente."
+          - name: personid
+            data_type: bigint
+            description: "Identificador da pessoa associada ao cliente."
+          - name: storeid
+            data_type: bigint
+            description: "Identificador da loja associada ao cliente."
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador do território de vendas associado ao cliente."
+          - name: accountnumber
+            data_type: string
+            description: "Número da conta do cliente."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_personcreditcard #sim
+        description: "Associa pessoas a cartões de crédito. Essencial para rastrear quais cartões de crédito estão vinculados a quais clientes."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador único para cada entidade de negócio."
+          - name: creditcardid
+            data_type: bigint
+            description: "Identificador do cartão de crédito associado à pessoa."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesorderdetail #sim
+        description: "Detalhes de cada item dentro de um pedido de venda, incluindo quantidade, preço unitário e ID do produto. Essencial para calcular o volume de vendas por produto, ticket médio e granularidade por pedido."
+        columns:
+          - name: salesorderid
+            data_type: bigint
+            description: "Identificador do pedido de venda."
+          - name: salesorderdetailid
+            data_type: bigint
+            description: "Identificador único para cada detalhe do pedido de venda."
+          - name: carriertrackingnumber
+            data_type: string
+            description: "Número de rastreamento do transportador para o item do pedido."
+          - name: orderqty
+            data_type: bigint
+            description: "Quantidade do item do pedido."
+          - name: productid
+            data_type: bigint
+            description: "Identificador do produto associado ao item do pedido."
+          - name: specialofferid
+            data_type: bigint
+            description: "Identificador da oferta especial aplicada ao item do pedido."
+          - name: unitprice
+            data_type: double
+            description: "Preço unitário do item do pedido."
+          - name: unitpricediscount
+            data_type: double
+            description: "Desconto aplicado ao preço unitário do item do pedido."
+          - name: linetotal
+            data_type: double
+            description: "Total da linha do item do pedido (quantidade * preço unitário - desconto)."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesorderheader #sim
+        description: "Informações de cabeçalho de pedidos de venda, como datas de pedido, status, IDs de cliente e totais de vendas. Essencial para métricas de vendas gerais, periodicidade de pedidos e ticket médio."
+        columns:
+          - name: salesorderid
+            data_type: bigint
+            description: "Identificador único do pedido de venda."
+          - name: revisionnumber
+            data_type: bigint
+            description: "Número da revisão do pedido."
+          - name: orderdate
+            data_type: string
+            description: "Data em que o pedido foi realizado."
+          - name: duedate
+            data_type: string
+            description: "Data de vencimento do pagamento do pedido."
+          - name: shipdate
+            data_type: string
+            description: "Data de envio do pedido."
+          - name: status
+            data_type: bigint
+            description: "Status do pedido (ex: 1=Em processamento, 5=Enviado)."
+          - name: onlineorderflag
+            data_type: boolean
+            description: "Flag que indica se o pedido foi feito online (TRUE) ou por um vendedor (FALSE)."
+          - name: salesordernumber
+            data_type: string
+            description: "Número único do pedido de venda, visível para o cliente."
+          - name: purchaseordernumber
+            data_type: string
+            description: "Número do pedido de compra do cliente, se houver."
+          - name: accountnumber
+            data_type: string
+            description: "Número da conta do cliente."
+          - name: customerid
+            data_type: bigint
+            description: "Identificador do cliente que realizou o pedido."
+          - name: salespersonid
+            data_type: bigint
+            description: "Identificador do vendedor responsável pela venda (nulo se online)."
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador do território de vendas onde o pedido foi realizado."
+          - name: billtoaddressid
+            data_type: bigint
+            description: "Identificador do endereço de cobrança."
+          - name: shiptoaddressid
+            data_type: bigint
+            description: "Identificador do endereço de entrega."
+          - name: shipmethodid
+            data_type: bigint
+            description: "Identificador do método de envio."
+          - name: creditcardid
+            data_type: bigint
+            description: "Identificador do cartão de crédito utilizado."
+          - name: creditcardapprovalcode
+            data_type: string
+            description: "Código de aprovação da transação do cartão de crédito."
+          - name: currencyrateid
+            data_type: bigint
+            description: "Identificador da taxa de câmbio utilizada."
+          - name: subtotal
+            data_type: double
+            description: "Subtotal do pedido."
+          - name: taxamt
+            data_type: double
+            description: "Valor do imposto sobre o pedido."
+          - name: freight
+            data_type: double
+            description: "Custo do frete."
+          - name: totaldue
+            data_type: double
+            description: "Valor total devido (subtotal + imposto + frete)."
+          - name: comment
+            data_type: string
+            description: "Comentários adicionais sobre o pedido."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesorderheadersalesreason #sim
+        description: "Associa pedidos de venda a razões de venda. Essencial para entender os motivos por trás das vendas e analisar tendências."
+        columns:
+          - name: salesorderid
+            data_type: bigint
+            description: "Identificador do pedido de venda."
+          - name: salesreasonid
+            data_type: bigint
+            description: "Identificador da razão da venda."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesperson #sim
+        description: "Informações sobre vendedores, incluindo cotas de vendas, bônus e comissões. Essencial para análise de desempenho de vendas e gestão de equipe."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador da entidade de negócio do vendedor. Chave estrangeira para Employee."
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador do território de vendas onde o vendedor atua. Nulo se o vendedor não tiver um território."
+          - name: salesquota
+            data_type: double
+            description: "Meta de vendas projetada para o vendedor."
+          - name: bonus
+            data_type: double
+            description: "Bônus recebido pelo vendedor."
+          - name: commissionpct
+            data_type: double
+            description: "Percentual de comissão sobre as vendas."
+          - name: salesytd
+            data_type: double
+            description: "Vendas acumuladas no ano (Year-to-date)."
+          - name: saleslastyear
+            data_type: double
+            description: "Vendas totais no ano anterior."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesreason #sim
+        description: "Razões para vendas, como 'Promoção', 'Novo Cliente', 'Concorrência'. Essencial para categorizar e analisar os motivos das vendas."
+        columns:
+          - name: salesreasonid
+            data_type: bigint
+            description: "Identificador único para cada razão de venda."
+          - name: name
+            data_type: string
+            description: "Nome da razão da venda."
+          - name: reasontype
+            data_type: string
+            description: "Tipo ou categoria da razão da venda (ex: 'Marketing', 'Other')."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salestaxrate #sim
+        description: "Taxas de imposto sobre vendas aplicáveis a diferentes estados/províncias. Essencial para cálculo de impostos e conformidade fiscal."
+        columns:
+          - name: salestaxrateid
+            data_type: bigint
+            description: "Identificador único para a taxa de imposto."
+          - name: stateprovinceid
+            data_type: bigint
+            description: "Identificador do estado/província ao qual a taxa se aplica."
+          - name: taxtype
+            data_type: bigint
+            description: "Tipo de imposto (ex: 1=IVA, 2=Imposto sobre Vendas)."
+          - name: taxrate
+            data_type: double
+            description: "A taxa de imposto, como um percentual."
+          - name: name
+            data_type: string
+            description: "Nome da taxa de imposto."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesterritory #sim
+        description: "Territórios de vendas, incluindo nome, país/região e desempenho de vendas. Essencial para segmentação geográfica e análise de desempenho de vendas por região."
+        columns:
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador único para o território de vendas."
+          - name: name
+            data_type: string
+            description: "Nome do território de vendas."
+          - name: countryregioncode
+            data_type: string
+            description: "Código do país/região associado ao território."
+          - name: group
+            data_type: string
+            description: "Grupo de vendas ao qual o território pertence (ex: 'North America', 'Europe')."
+          - name: salesytd
+            data_type: double
+            description: "Vendas acumuladas no ano (Year-to-date) para o território."
+          - name: saleslastyear
+            data_type: double
+            description: "Vendas totais no ano anterior para o território."
+          - name: costytd
+            data_type: double
+            description: "Custos acumulados no ano (Year-to-date) para o território."
+          - name: costlastyear
+            data_type: double
+            description: "Custos totais no ano anterior para o território."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_salesterritoryhistory #sim
+        description: "Histórico de atribuição de vendedores a territórios de vendas. Essencial para rastrear mudanças na equipe de vendas e suas respectivas áreas de atuação."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+            description: "Identificador do vendedor."
+          - name: territoryid
+            data_type: bigint
+            description: "Identificador do território."
+          - name: startdate
+            data_type: string
+            description: "Data de início da associação do vendedor com o território."
+          - name: enddate
+            data_type: string
+            description: "Data de término da associação do vendedor com o território."
+          - name: rowguid
+            data_type: string
+            description: "Identificador único global (GUID) para rastreamento de registros."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_shoppingcartitem #sim
+        description: "Itens no carrinho de compras de clientes. Essencial para rastrear o que os clientes estão interessados em comprar e analisar o comportamento de compra."
+        columns:
+          - name: shoppingcartitemid
+            data_type: bigint
+            description: "Identificador único para o item no carrinho."
+          - name: shoppingcartid
+            data_type: string
+            description: "Identificador do carrinho de compras."
+          - name: quantity
+            data_type: bigint
+            description: "Quantidade do produto no carrinho."
+          - name: productid
+            data_type: bigint
+            description: "Identificador do produto no carrinho."
+          - name: datecreated
+            data_type: string
+            description: "Data em que o item foi adicionado ao carrinho."
+          - name: modifieddate
+            data_type: string
+            description: "Data da última modificação do registro."
+
+      - name: raw_db_sales_specialoffer #sim
+        description: "Ofertas especiais e promoções, incluindo descrição, porcentagem de desconto e datas de validade. Essencial para gerenciar campanhas de marketing e descontos."
+        columns:
+          - name: specialofferid
+            data_type: bigint
+          - name: description
+            data_type: string
+          - name: discountpct
+            data_type: double
+          - name: type
+            data_type: string
+          - name: category
+            data_type: string
+          - name: startdate
+            data_type: string
+          - name: enddate
+            data_type: string
+          - name: minqty
+            data_type: bigint
+          - name: maxqty
+            data_type: bigint
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string
+
+      - name: raw_db_sales_specialofferproduct #sim
+        description: "Associa ofertas especiais a produtos específicos. Essencial para aplicar descontos e promoções aos produtos corretos."
+        columns:
+          - name: specialofferid
+            data_type: bigint
+          - name: productid
+            data_type: bigint
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string
+
+      - name: raw_db_sales_store #sim
+        description: "Informações sobre lojas, incluindo nome e ID do vendedor associado. Essencial para gerenciamento de lojas e análise de vendas por ponto de venda."
+        columns:
+          - name: businessentityid
+            data_type: bigint
+          - name: name
+            data_type: string
+          - name: salespersonid
+            data_type: bigint
+          - name: demographics
+            data_type: string
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string
+
+      - name: raw_db_sales_salespersonquotahistory #sim
+        description: "Histórico de cotas de vendas atribuídas a vendedores. Essencial para rastrear o desempenho de vendas em relação às metas ao longo do tempo."
+        columns:
+          - name: businessentityid
+            data_type: int
+          - name: quotadate
+            data_type: timestamp
+          - name: salesquota
+            data_type: double
+          - name: rowguid
+            data_type: string
+          - name: modifieddate
+            data_type: string

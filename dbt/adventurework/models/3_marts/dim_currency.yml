@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_currency
+    description: "Dimensão de Moedas, contendo informações sobre cada moeda e sua taxa de câmbio mais recente."
+    columns:
+      - name: currency_sk
+        description: "Chave substituta (surrogate key) para a dimensão de moeda."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: currency_code
+        description: "O código de 3 letras da moeda (ex: USD, BRL, EUR)."
+        data_tests:
+          - not_null
+
+      - name: currency_name
+        description: "Nome da moeda por extenso."
+        data_tests:
+          - not_null
+
+      - name: latest_average_rate
+        description: "A taxa de câmbio média mais recente registrada para a moeda."
+
+      - name: latest_endofday_rate
+        description: "A taxa de câmbio de fim de dia mais recente registrada para a moeda."
+
+      - name: latest_rate_date
+        description: "A data em que a taxa de câmbio mais recente foi registrada."

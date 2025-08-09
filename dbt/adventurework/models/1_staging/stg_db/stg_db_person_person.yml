@@ -1,0 +1,42 @@
+models:
+  - name: stg_db_person_person
+    description: "Informações sobre clientes, funcionários e contatos de fornecedores."
+    columns:
+      - name: businessentityid
+        description: "Chave primária para a tabela Person. Chave estrangeira para Employee, Customer, etc."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: persontype
+        description: "Tipo de pessoa (ex: SC para Store Contact, IN para Individual Customer)."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: firstname
+        description: "Primeiro nome da pessoa."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: middlename
+        description: "Nome do meio da pessoa."
+        data_type: string
+        quote: true
+
+      - name: lastname
+        description: "Sobrenome da pessoa."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: suffix
+        description: "Sufixo do nome (ex: Jr., Sr.)."
+        data_type: string
+        quote: true

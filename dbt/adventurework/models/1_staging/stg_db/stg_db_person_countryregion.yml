@@ -1,0 +1,18 @@
+models:
+  - name: stg_db_person_countryregion
+    description: "Tabela de lookup para países e regiões."
+    columns:
+      - name: countryregioncode
+        description: "Código ISO de duas letras para o país/região. Chave primária."
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: country_name
+        description: "Nome do país ou região."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

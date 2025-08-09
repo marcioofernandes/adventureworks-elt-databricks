@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_sales_territory
+    description: "Dimensão de territórios de venda, contendo informações sobre cada território."
+    columns:
+      - name: sales_territory_sk
+        description: "Chave substituta (surrogate key) para a dimensão de território de venda."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sales_territory_id
+        description: "Identificador do território de venda."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: territory_description
+        description: "Descrição do território de venda."
+
+      - name: countryregioncode
+        description: "Código do país associado ao território de venda."
+
+      - name: region_group
+        description: "Grupo regional ao qual o território de venda pertence."
+
+      - name: territory_sales_ytd
+        description: "Vendas do território no ano corrente."
+
+      - name: territory_sales
+        description: "Vendas do território no ano anterior."
+
+      - name: territory_cost_ytd
+        description: "Custo do território no ano corrente."
+
+      - name: territory_cost_last_year
+        description: "Custo do território no ano anterior."

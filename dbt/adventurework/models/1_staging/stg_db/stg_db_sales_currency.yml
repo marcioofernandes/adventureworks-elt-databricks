@@ -1,0 +1,18 @@
+models:
+  - name: stg_db_sales_currency
+    description: "Tabela de lookup para moedas (ex: USD, BRL)."
+    columns:
+      - name: currencycode
+        description: "Código ISO de três letras para a moeda. Chave primária."
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: currency_name
+        description: "Nome da moeda."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

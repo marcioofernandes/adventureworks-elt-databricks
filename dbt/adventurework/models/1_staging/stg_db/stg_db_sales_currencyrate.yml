@@ -1,0 +1,52 @@
+models:
+  - name: stg_db_sales_currencyrate
+    description: "Tabela de taxas de câmbio diárias."
+    columns:
+      - name: currencyrateid
+        description: "Chave primária para a tabela de taxas de câmbio."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: currencyratedate
+        description: "Data em que a taxa de câmbio foi registrada."
+        data_type: timestamp
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: fromcurrencycode
+        description: "A moeda de origem. Chave estrangeira para a tabela Currency."
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_currency')
+              field: currencycode
+        quote: true
+
+      - name: tocurrencycode
+        description: "A moeda de destino. Chave estrangeira para a tabela Currency."
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_currency')
+              field: currencycode
+        quote: true
+
+      - name: averagerate
+        description: "Taxa de câmbio média para o dia."
+        data_type: float
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: endofdayrate
+        description: "Taxa de câmbio no final do dia."
+        data_type: float
+        data_tests:
+          - not_null
+        quote: true

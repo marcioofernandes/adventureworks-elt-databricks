@@ -1,0 +1,27 @@
+models:
+  - name: stg_db_sales_store
+    description: "Tabela com informações sobre as lojas da Adventure Works."
+    columns:
+      - name: businessentityid
+        description: "Chave primária e estrangeira para a tabela Person. Identifica a loja."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: store_name
+        description: "Nome da loja."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: sales_person_id
+        description: "Chave estrangeira para o vendedor associado à loja."
+        data_type: int
+        data_tests:
+          - relationships:
+              to: ref('stg_db_sales_salesperson')
+              field: businessentityid
+        quote: true

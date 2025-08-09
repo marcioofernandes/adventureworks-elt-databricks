@@ -1,0 +1,93 @@
+models:
+  - name: stg_api_salesorderheader
+    description: Informações gerais sobre pedidos de vendas.
+    columns:
+      - name: sales_order_id
+        description: Chave primária
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: order_date
+        description: Datas em que o pedido de venda foi criado.
+        data_type: timestamp
+        quote: true
+      - name: duedate
+        description: Data em que o pedido deve ser entregue ao cliente.
+        data_type: timestamp
+        quote: true
+      - name: shipdate
+        description: Data em que o pedido foi enviado ao cliente.
+        data_type: timestamp
+        quote: true
+      - name: status
+        description: Status atual do pedido. 1 = Em processamento; 2 = Aprovado; 3 = Em espera; 4 = Rejeitado; 5 = Enviado; 6 = Cancelado
+        data_type: int
+        quote: true
+      - name: buy_online
+        description: 0 = Pedido feito pelo vendedor. 1 = Pedido feito on-line pelo cliente.
+        data_type: boolean
+        quote: true
+      - name: sales_order_number
+        description: Número de identificação exclusivo do pedido de venda.
+        data_type: string
+        quote: true
+      - name: purchase_order_number
+        description: Referência do número do pedido de compra do cliente.
+        data_type: string
+        data_tests:
+          - unique
+        quote: true
+      - name: accountnumber
+        description: Referência numérica da contabilidade financeira.
+        data_type: string
+        quote: true
+      - name: customer_id
+        description: Número de identificação do cliente. Chave estrangeira para Customer.BusinessEntityID.
+        data_type: int
+        quote: true
+      - name: sales_person_id
+        description: Vendedor que criou o pedido de venda. Chave estrangeira para SalesPerson.BusinessEntityID.
+        data_type: int
+        quote: true
+      - name: territory_id
+        description: Território em que a venda foi realizada. Chave estrangeira para SalesTerritory.SalesTerritoryID.
+        data_type: int
+        quote: true
+      - name: billtoadressid
+        description: Endereço de cobrança do cliente. Chave estrangeira para Address.AddressID.
+        data_type: int
+        quote: true
+      - name: shiptoaddressid
+        description: Endereço de entrega do cliente. Chave estrangeira para Address.AddressID.
+        data_type: int
+        quote: true
+      - name: shipmethodid
+        description: Método de envio. Chave estrangeira para ShipMethod.ShipMethodID.
+        data_type: int
+        quote: true
+      - name: creditcardid
+        description: Número de identificação do cartão de crédito. Chave estrangeira para CreditCard.CreditCardID.
+        data_type: int
+        quote: true
+      - name: currencyrateid
+        description: Taxa de câmbio utilizada. Chave estrangeira para CurrencyRate.CurrencyRateID.
+        data_type: int
+        quote: true
+      - name: subtotal
+        description: Subtotal de vendas. Calculado como SUM(SalesOrderDetail.LineTotal) para o SalesOrderID apropriado.
+        data_type: decimal(10,2)
+        quote: true
+      - name: taxamt
+        description: Valor do imposto.
+        data_type: decimal(10,2)
+        quote: true
+      - name: freight
+        description: Custo de envio.
+        data_type: decimal(10,2)
+        quote: true
+      - name: totaldue
+        description: Total devido pelo cliente. Calculado como Subtotal + Valor do Imposto + Frete.
+        data_type: decimal(10,2)
+        quote: true

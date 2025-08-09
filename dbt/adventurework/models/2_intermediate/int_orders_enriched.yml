@@ -1,0 +1,196 @@
+models:
+  - name: int_orders_enriched
+    description: |-
+      Modelo intermediário que une os dados de pedidos de venda com detalhes dos itens, cliente e canal de venda.
+      Inclui métricas financeiras (frete, subtotal, total), status do pedido em texto e nome completo do cliente.
+    columns:
+
+      - name: salesorderid
+        description: Identificador único do pedido de venda.
+        data_type: int
+        tests:
+          - not_null
+        quote: true
+
+      - name: salesorderdetailid
+        description: Identificador da linha de item no pedido.
+        data_type: int
+        tests:
+          - not_null
+        quote: true
+
+      - name: productid
+        description: ID do produto vendido.
+        data_type: int
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_production_product')
+              field: productid
+        quote: true
+
+      - name: orderqty
+        description: Quantidade do produto vendido.
+        data_type: int
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: unitprice
+        description: Preço unitário do produto.
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: unitpricediscount
+        description: Desconto aplicado ao produto.
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: linetotal
+        description: Valor total da linha (após desconto).
+        data_type: numeric
+        quote: true
+
+      - name: order_date
+        description: Data em que o pedido foi feito.
+        data_type: timestamp
+        tests:
+          - not_null
+        quote: true
+
+      - name: duedate
+        description: Data em que o pedido deve ser entregue ao cliente.
+        data_type: timestamp
+        quote: true
+
+      - name: shipdate
+        description: Data em que o pedido foi enviado ao cliente.
+        data_type: timestamp
+        quote: true
+
+      - name: status
+        description: Status atual do pedido
+        data_type: string
+        tests:
+          - not_null
+        quote: true
+
+      - name: online_order
+        description: Indica se o pedido foi feito online ou offline.
+        data_type: string
+        quote: true
+
+      - name: sales_order_number
+        description: Código do pedido.
+        data_type: string
+        quote: true
+
+      - name: purchase_order_number
+        description: Código do pedido do cliente.
+        data_type: string
+        quote: true
+
+      - name: accountnumber
+        description: Número da conta associada ao pedido.
+        data_type: string
+        quote: true
+
+      - name: sales_person_id
+        description: Vendedor que criou o pedido de venda. Chave estrangeira para SalesPerson.BusinessEntityID.
+        data_type: int
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_salesperson')
+              field: businessentityid
+        quote: true
+
+      - name: territory_id
+        description: Território em que a venda foi realizada. Chave estrangeira para SalesTerritory.SalesTerritoryID.
+        data_type: int
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_salesterritory')
+              field: territoryid
+        quote: true
+
+      - name: subtotal
+        description: Soma dos itens no pedido antes de taxas e frete.
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: taxamt
+        description: Valor total dos impostos.
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: freight
+        description: Valor do frete.
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: totaldue
+        description: Valor total a ser pago (subtotal + impostos + frete).
+        data_type: numeric
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+        quote: true
+
+      - name: creditcardid
+        description: ID do cartão de crédito utilizado no pedido.
+        data_type: int
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_creditcard')
+              field: creditcardid
+        quote: true
+
+      - name: currencyrateid
+        description: ID da taxa de câmbio utilizada no pedido.
+        data_type: int
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_currencyrate')
+              field: currencyrateid
+        quote: true
+
+      - name: customerid
+        description: ID do cliente.
+        data_type: int
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_customer')
+              field: customerid
+        quote: true
+
+      - name: storeid
+        description: ID da loja
+        data_type: int
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_store')
+              field: businessentityid
+        quote: true
+
+      - name: customer_territory_id
+        description: ID do território em que o cliente está localizado. Chave estrangeira para SalesTerritory.SalesTerritoryID.
+        data_type: int
+        quote: true

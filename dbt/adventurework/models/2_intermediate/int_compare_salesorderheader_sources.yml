@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_compare_salesorderheader_sources
+    description: >
+      Modelo intermediário que unifica os dados de cabeçalhos de pedidos de venda (SalesOrderHeader) provenientes
+      de duas fontes distintas: uma API externa (`stg_api_salesorderheader`) e o banco de dados relacional (`stg_db_sales_salesorderheader`).
+      A união remove duplicatas e permite análises integradas dos pedidos.
+
+    columns:
+      - name: sales_order_id
+        description: ID do pedido de venda.
+        tests:
+          - not_null
+
+
+      - name: order_date
+        description: Data em que o pedido foi realizado.
+
+      - name: duedate
+        description: Data de vencimento do pedido.
+
+      - name: shipdate
+        description: Data de envio do pedido.
+
+      - name: status
+        description: Status atual do pedido.
+
+      - name: buy_online
+        description: Indicador se o pedido foi feito online.
+
+      - name: sales_order_number
+        description: Número único de identificação do pedido.
+
+      - name: purchase_order_number
+        description: Número do pedido de compra fornecido pelo cliente.
+
+      - name: accountnumber
+        description: Número da conta associada ao pedido.
+
+      - name: customer_id
+        description: ID do cliente que realizou o pedido.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_customer')
+              field: customerid
+
+      - name: sales_person_id
+        description: ID do vendedor responsável pelo pedido.
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_salesperson')
+              field: businessentityid
+
+      - name: territory_id
+        description: ID da região de vendas associada ao pedido.
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_salesterritory')
+              field: territoryid
+
+      - name: billtoadressid
+        description: ID do endereço de cobrança.
+
+      - name: shiptoaddressid
+        description: ID do endereço de entrega.
+
+      - name: shipmethodid
+        description: ID do método de envio escolhido.
+
+      - name: creditcardid
+        description: ID do cartão de crédito utilizado.
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_creditcard')
+              field: creditcardid
+
+      - name: currencyrateid
+        description: ID da taxa de câmbio aplicada.
+        tests:
+          - relationships:
+              to: ref('stg_db_sales_currencyrate')
+              field: currencyrateid
+
+      - name: subtotal
+        description: Valor subtotal do pedido (sem impostos e frete).
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: taxamt
+        description: Valor total dos impostos aplicados ao pedido.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: freight
+        description: Custo de frete do pedido.
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'
+
+      - name: totaldue
+        description: Valor total devido (subtotal + impostos + frete).
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: '>= 0'

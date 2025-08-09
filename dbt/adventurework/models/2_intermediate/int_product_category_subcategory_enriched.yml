@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_product_category_subcategory_enriched
+    description: >
+      Modelo intermediário que enriquece os dados de produtos com informações de subcategoria e categoria.
+      Junta os dados do produto com suas respectivas subcategorias e categorias, mantendo todos os produtos
+      mesmo que não tenham categoria associada (via `LEFT JOIN`).
+    columns:
+      - name: productid
+        description: Identificador único do produto.
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Nome do produto.
+
+      - name: productnumber
+        description: Número ou código do produto.
+
+      - name: color
+        description: Cor do produto, se aplicável.
+
+      - name: product_standard_cost
+        description: Custo padrão de produção do produto.
+
+      - name: selling_price
+        description: Preço de venda do produto.
+
+      - name: size
+        description: Tamanho do produto, se aplicável.
+
+      - name: weight
+        description: Peso do produto, se aplicável.
+
+      - name: class
+        description: Classificação do produto.
+
+      - name: style
+        description: Estilo do produto.
+
+      - name: product_subcategory_name
+        description: Nome da subcategoria do produto.
+
+      - name: category_name
+        description: Nome da categoria do produto.

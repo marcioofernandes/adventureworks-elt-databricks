@@ -1,0 +1,135 @@
+models:
+  - name: stg_db_sales_salesorderheader
+    description: "Tabela com informações gerais sobre cada pedido de venda."
+    columns:
+      - name: sales_order_id
+        description: "Chave primária para os pedidos de venda."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: order_date
+        description: "Data em que o pedido foi feito."
+        data_type: timestamp
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: duedate
+        description: "Data de vencimento do pagamento do pedido."
+        data_type: timestamp
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: shipdate
+        description: "Data em que o pedido foi enviado."
+        data_type: timestamp
+        quote: true
+
+      - name: status
+        description: "Status do pedido (1=Em processo, 2=Aprovado, 3=Pedido em espera, 4=Rejeitado, 5=Enviado, 6=Cancelado)."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: buy_online
+        description: "Flag que indica se o pedido foi feito online (1) ou por um vendedor (0)."
+        data_type: boolean
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: sales_order_number
+        description: "Número único do pedido, derivado da chave primária."
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: purchase_order_number
+        description: "Número do pedido de compra do cliente."
+        data_type: string
+        quote: true
+
+      - name: accountnumber
+        description: "Número da conta do cliente."
+        data_type: string
+        quote: true
+
+      - name: customer_id
+        description: "Chave estrangeira para a tabela Customer."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_customer')
+              field: customerid
+        quote: true
+
+      - name: sales_person_id
+        description: "Chave estrangeira para o vendedor. Nulo se o pedido foi feito online."
+        data_type: int
+        quote: true
+
+      - name: territory_id
+        description: "Chave estrangeira para o território de vendas."
+        data_type: int
+        quote: true
+
+      - name: billtoaddressid
+        description: "Chave estrangeira para o endereço de faturamento."
+        data_type: int
+        quote: true
+
+      - name: shiptoaddressid
+        description: "Chave estrangeira para o endereço de entrega."
+        data_type: int
+        quote: true
+
+      - name: shipmethodid
+        description: "Chave estrangeira para o método de envio."
+        data_type: int
+        quote: true
+
+      - name: creditcardid
+        description: "Chave estrangeira para o cartão de crédito."
+        data_type: int
+        data_tests:
+          - relationships:
+              to: ref('stg_db_sales_creditcard')
+              field: creditcardid
+        quote: true
+
+      - name: currencyrateid
+        description: "Chave estrangeira para a taxa de câmbio."
+        data_type: int
+        data_tests:
+          - relationships:
+              to: ref('stg_db_sales_currencyrate')
+              field: currencyrateid
+        quote: true
+
+      - name: subtotal
+        description: "Subtotal do pedido."
+        data_type: numeric
+        quote: true
+
+      - name: taxamt
+        description: "Valor do imposto."
+        data_type: numeric
+        quote: true
+
+      - name: freight
+        description: "Valor do frete."
+        data_type: numeric
+        quote: true
+
+      - name: totaldue
+        description: "Valor total do pedido."
+        data_type: numeric
+        quote: true

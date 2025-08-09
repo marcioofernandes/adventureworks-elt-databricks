@@ -1,0 +1,40 @@
+models:
+  - name: stg_api_salesorderdetail
+    description: Produtos individuais associados a um pedido de venda específico. Consulte SalesOrderHeader.
+    columns:
+      - name: salesorderid
+        description: Chave primária. Chave estrangeira para SalesOrderHeader.SalesOrderID.
+        data_type: int
+        quote: true
+      - name: salesorderdetailid
+        description: Chave primária. Um número único incremental por produto vendido.
+        data_type: int
+        quote: true
+      - name: carriertrackingnumber
+        description: Número de rastreamento da remessa fornecido pelo remetente.
+        data_type: string
+        quote: true
+      - name: orderqty
+        description: Quantidade pedida por produto.
+        data_type: int
+        quote: true
+      - name: productid
+        description: Produto vendido ao cliente. Chave estrangeira para Product.ProductID.
+        data_type: int
+        quote: true
+      - name: specialofferid
+        description: Código promocional. Chave estrangeira para SpecialOffer.SpecialOfferID.
+        data_type: int
+        quote: true
+      - name: unitprice
+        description: Preço de venda de um único produto.
+        data_type: decimal(10,2)
+        quote: true
+      - name: unitpricediscount
+        description: Valor do desconto.
+        data_type: decimal(10,2)
+        quote: true
+      - name: linetotal
+        description: Subtotal por produto. Calculado como Preço Unitário * (1 - Desconto no Preço Unitário) * Qtd. do Pedido.
+        data_type: decimal(10,2)
+        quote: true

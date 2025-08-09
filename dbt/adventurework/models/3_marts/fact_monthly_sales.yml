@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: fact_monthly_sales
+    description: "Tabela de fatos agregada que resume as métricas de vendas por mês, produto, cliente, território, loja e moeda. Otimizada para performance em relatórios e dashboards de alto nível."
+    columns:
+      - name: calendar_year
+        description: "Ano do calendário da agregação."
+        data_tests:
+          - not_null
+
+      - name: month_number_of_year
+        description: "Número do mês da agregação (1-12)."
+        data_tests:
+          - not_null
+
+      - name: product_key
+        description: "Chave para a dimensão de produto (dim_product)."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_sk
+
+      - name: customer_key
+        description: "Chave para a dimensão de cliente (dim_customer)."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_sk
+
+      - name: sales_territory_key
+        description: "Chave para a dimensão de território de vendas (dim_sales_territory)."
+
+      - name: store_key
+        description: "Chave para a dimensão de loja (dim_store)."
+
+      - name: currency_key
+        description: "Chave para a dimensão de moeda (dim_currency)."
+
+      - name: total_orders
+        description: "Medida: Contagem de pedidos únicos no mês."
+
+      - name: total_order_quantity
+        description: "Medida: Soma da quantidade de itens vendidos no mês."
+
+      - name: total_line_amount
+        description: "Medida: Soma do valor total das linhas de pedido no mês."
+
+      - name: total_sales_amount
+        description: "Medida: Soma do valor total de vendas no mês (incluindo impostos e frete)."
+
+      - name: average_sales_amount
+        description: "Medida: Valor médio de venda por pedido no mês."

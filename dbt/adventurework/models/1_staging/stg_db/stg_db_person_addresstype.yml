@@ -1,0 +1,18 @@
+models:
+  - name: stg_db_person_addresstype
+    description: "Tabela de tipos de endereço. Contém os tipos de endereço como Faturamento, Casa, Principal, etc."
+    columns:
+      - name: addresstypeid
+        description: "Chave primária para a tabela de tipos de endereço."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: address_type
+        description: "O nome do tipo de endereço (ex: Faturamento, Casa, Principal)."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

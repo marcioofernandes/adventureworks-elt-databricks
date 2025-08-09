@@ -1,0 +1,28 @@
+models:
+  - name: stg_db_production_productsubcategory
+    description: "Tabela de subcategorias de produtos, que se relacionam com as categorias principais."
+    columns:
+      - name: productsubcategoryid
+        description: "Chave primária para a tabela de subcategorias de produtos."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: productcategoryid
+        description: "Chave estrangeira para a tabela ProductCategory."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_production_productcategory')
+              field: productcategoryid
+        quote: true
+
+      - name: subcategory_name
+        description: "Nome da subcategoria do produto."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

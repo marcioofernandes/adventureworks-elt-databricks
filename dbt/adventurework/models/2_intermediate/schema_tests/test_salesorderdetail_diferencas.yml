@@ -1,0 +1,7 @@
+version: 2
+
+tests:
+  - name: test_salesorderdetail_diferencas
+    description: >
+      Verifica se há registros presentes em uma origem (API ou DB)
+      e ausentes na outra. Na tabela SalesOrderDetail.

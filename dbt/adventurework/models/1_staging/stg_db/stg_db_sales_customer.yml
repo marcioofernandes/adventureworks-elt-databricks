@@ -1,0 +1,40 @@
+models:
+  - name: stg_db_sales_customer
+    description: "Tabela de clientes, que podem ser pessoas físicas (personid) ou lojas (storeid)."
+    columns:
+      - name: customerid
+        description: "Chave primária para a tabela de clientes."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: personid
+        description: "Chave estrangeira para a tabela Person. Nulo se o cliente for uma loja."
+        data_type: int
+        data_tests:
+          - relationships:
+              to: ref('stg_db_person_person')
+              field: businessentityid
+        quote: true
+
+      - name: storeid
+        description: "Chave estrangeira para a tabela Store. Nulo se o cliente for uma pessoa física."
+        data_type: int
+        # Um teste de relacionamento pode ser adicionado aqui quando o modelo stg_db_sales_store for criado.
+        quote: true
+
+      - name: territoryid
+        description: "ID do território de vendas onde o cliente está localizado. Chave estrangeira para a tabela SalesTerritory."
+        data_type: int
+        # Um teste de relacionamento pode ser adicionado aqui quando o modelo stg_db_sales_territory for criado.
+        quote: true
+
+      - name: accountnumber
+        description: "Número de conta único, gerado pelo sistema."
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true

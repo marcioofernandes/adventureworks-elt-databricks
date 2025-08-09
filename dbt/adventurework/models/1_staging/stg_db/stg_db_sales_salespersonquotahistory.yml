@@ -1,0 +1,27 @@
+models:
+  - name: stg_db_sales_salespersonquotahistory
+    description: "Tabela com o histórico de metas de vendas trimestrais para os vendedores."
+    columns:
+      - name: businessentityid
+        description: "Chave estrangeira para a tabela SalesPerson. Identifica o vendedor."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_sales_salesperson')
+              field: businessentityid
+        quote: true
+
+      - name: quotadate
+        description: "Data em que a meta de vendas se tornou efetiva."
+        data_type: timestamp
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: salesquota
+        description: "A meta de vendas para o período."
+        data_type: numeric
+        data_tests:
+          - not_null
+        quote: true

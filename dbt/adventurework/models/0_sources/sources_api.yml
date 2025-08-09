@@ -1,0 +1,265 @@
+version: 2
+
+sources:
+  - name: dev_marcio_fernandes
+    tables:
+      - name: raw_api_purchaseorderdetail
+        description: "Detalhes de ordem de compras. Essencial para rastrear o histórico de compras de matéria-prima e produtos de fornecedores."
+        columns:
+
+          - name: purchaseorderid
+            description: "Identificador único para cada ordem de compra."
+            data_type: double
+
+          - name: purchaseorderdetailid
+            description: "Identificador único para cada detalhe de ordem de compra."
+            data_type: double
+
+          - name: duedate
+            description: "Data em que a ordem de compra foi criada."
+            data_type: string
+
+          - name: orderqty
+            description: "Quantidade de itens comprados na ordem."
+            data_type: double
+
+          - name: productid
+            description: "Identificador do produto comprado na ordem."
+            data_type: double
+
+          - name: unitprice
+            description: "Preço unitário do produto na ordem de compra."
+            data_type: double
+
+          - name: linetotal
+            description: "Total da linha de compra, calculado como OrderQty * UnitPrice."
+            data_type: double
+
+          - name: receivedqty
+            description: "Quantidade recebida do produto na ordem de compra."
+            data_type: double
+
+          - name: rejectedqty
+            description: "Quantidade rejeitada do produto na ordem de compra."
+            data_type: double
+
+          - name: stockedqty
+            description: "Quantidade estocada do produto após a recepção."
+            data_type: double
+
+          - name: modifieddate
+            description: "Data da última modificação."
+            data_type: string
+
+      - name: raw_api_purchaseorderheader
+        description: "A tabela contém dados relacionados a pedidos de compra. Esses dados podem ser usados para acompanhar o processamento de pedidos, analisar o desempenho dos fornecedores e gerenciar atividades de aquisição."
+        columns:
+
+          - name: purchaseorderid
+            description: "Identificador único para cada ordem de compra."
+            data_type: double
+
+          - name: revisionnumber
+            description: "Número de revisão da ordem de compra, usado para rastrear alterações."
+            data_type: double
+
+          - name: status
+            description: "Status da ordem de compra, indicando se está aberta, fechada ou cancelada."
+            data_type: double
+
+          - name: employeeid
+            description: "Identificador do funcionário que criou a ordem de compra."
+            data_type: double
+
+          - name: vendorid
+            description: "Identificador do fornecedor associado á ordem de compra."
+            data_type: double
+
+          - name: shipmethodid
+            description: "Odentificador do método de envio."
+            data_type: double
+
+          - name: orderdate
+            description: "Data em que a ordem foi criada."
+            data_type: string
+
+          - name: subtotal
+            description: "Subtotal da ordem de compra, antes de impostos e frete."
+            data_type: double
+
+          - name: taxamt
+            description: "Valor do imposto aplicado à ordem de compra."
+            data_type: double
+
+          - name: freight
+            description: "Valor do frete associado à ordem de compra."
+            data_type: double
+
+          - name: totaldue
+            description: "Total devido na ordem de compra, incluindo subtotal, impostos e frete."
+            data_type: double
+
+          - name: modifieddate
+            description: "Data da última modificação."
+            data_type: string
+
+          - name: shipdate
+            description: "Data em que a ordem de compra foi enviada."
+            data_type: string
+
+
+      - name: raw_api_salesorderdetail
+        description: "Detalhes de cada item dentro de um pedido, incluindo quantidade, preço unitário e ID do produto. Necessário para calcular o volume de vendas por produto, ticket médio e granularidade por pedido."
+        columns:
+
+          - name: salesorderid
+            description: "Identificador único para cada ordem de venda."
+            data_type: double
+
+          - name: salesorderdetailid
+            description: "Identificador único para cada detalhe de ordem de venda."
+            data_type: double
+
+          - name: orderqty
+            description: "Quantidade de itens vendidos na ordem."
+            data_type: double
+
+          - name: productid
+            description: "Identificador do produto vendido na ordem."
+            data_type: double
+
+          - name: specialofferid
+            description: "Identificador da oferta especial aplicada ao produto na ordem."
+            data_type: double
+
+          - name: unitprice
+            description: "Preço unitário do produto na ordem de venda."
+            data_type: double
+
+          - name: unitpricediscount
+            description: "Desconto aplicado ao preço unitário do produto na ordem de venda."
+            data_type: double
+
+          - name: linetotal
+            description: "Total da linha de venda, calculado como OrderQty * UnitPrice - UnitPriceDiscount."
+            data_type: double
+
+          - name: rowguid
+            description: "Identificador único global (GUID) para rastreamento de registros."
+            data_type: string
+
+          - name: modifieddate
+            description: "Data da última modificação."
+            data_type: string
+
+          - name: carriertrackingnumber
+            description: "Número de rastreamento do transportador para a entrega do pedido."
+            data_type: string
+
+      - name: raw_api_salesorderheader
+        description: "Contém informações de cabeçalho de pedidos, como datas de pedido, status, IDs de cliente e totais de vendas. Essencial para métricas de vendas gerais, periodicidade de pedidos e ticket médio."
+        columns:
+
+          - name: salesorderid
+            description: "Identificador único para cada ordem de venda."
+            data_type: double
+
+          - name: revisionnumber
+            description: "Identificador único para cada detalhe de ordem de venda."
+            data_type: double
+
+          - name: orderdate
+            description: "Data em que a ordem foi criada."
+            data_type: string
+
+          - name: duedate
+            description: "Data em que a ordem de compra foi enviada."
+            data_type: string
+
+          - name: status
+            description: "Status da ordem de venda, indicando se está aberta, fechada ou cancelada."
+            data_type: double
+
+          - name: onlineorderflag
+            description: "Indicador se a ordem foi feita online (1) ou offline (0)."
+            data_type: boolean
+
+          - name: salesordernumber
+            description: "Número de identificação da ordem de venda, usado para rastreamento."
+            data_type: string
+
+          - name: customerid
+            description: "Identificador do cliente associado à ordem de venda."
+            data_type: double
+
+          - name: billtoaddressid
+            description: "Identificador do endereço de cobrança associado à ordem."
+            data_type: double
+
+          - name: shiptoaddressid
+            description: "Identificador do endereço de entrega associado à ordem."
+            data_type: double
+
+          - name: shipmethodid
+            description: "Identificador do método de envio utilizado para a entrega do pedido."
+            data_type: double
+
+          - name: subtotal
+            description: "Subtotal da ordem de venda, antes de impostos e frete."
+            data_type: double
+
+          - name: taxamt
+            description: "Valor do imposto aplicado à ordem de venda."
+            data_type: double
+
+          - name: freight
+            description: "Valor do frete associado à ordem de venda."
+            data_type: double
+
+          - name: totaldue
+            description: "Total devido na ordem de venda, incluindo subtotal, impostos e frete."
+            data_type: double
+
+          - name: rowguid
+            description: "Identificador único global (GUID) para rastreamento de registros."
+            data_type: string
+
+          - name: modifieddate
+            description: "Data da última modificação."
+            data_type: string
+
+          - name: shipdate
+            description: "Data em que a ordem de venda foi enviada."
+            data_type: string
+
+          - name: purchaseordernumber
+            description: "Número de ordem de compra associado à ordem de venda, se aplicável."
+            data_type: string
+
+          - name: accountnumber
+            description: "Número da conta do cliente associado à ordem de venda."
+            data_type: string
+
+          - name: salespersonid
+            description: "Identificador único do vendedor responsável pela venda."
+            data_type: double
+
+          - name: territoryid
+            description: "Identificador do território de vendas associado ao pedido."
+            data_type: double
+
+          - name: creditcardid
+            description: "Identificador do cartão de crédito utilizado para o pagamento do pedido."
+            data_type: double
+
+          - name: creditcardapprovalcode
+            description: "Código de aprovação do cartão de crédito utilizado no pagamento do pedido."
+            data_type: string
+
+          - name: currencyrateid
+            description: "Identificador da taxa de câmbio aplicada ao pedido, se aplicável."
+            data_type: double
+
+          - name: comment
+            description: "Comentários adicionais sobre o pedido, se houver."
+            data_type: string

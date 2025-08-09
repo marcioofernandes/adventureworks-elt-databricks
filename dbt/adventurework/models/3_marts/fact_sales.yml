@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Tabela de fatos principal que registra cada item de linha de um pedido de venda. Contém todas as métricas quantitativas (medidas) e chaves para as dimensões associadas, permitindo análises detalhadas de vendas."
+    columns:
+      - name: date_key
+        description: "Chave substituta para a dimensão de data (dim_date), ligando a venda ao dia em que ocorreu."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+
+      - name: product_key
+        description: "Chave substituta para a dimensão de produto (dim_product)."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_sk
+
+      - name: customer_key
+        description: "Chave substituta para a dimensão de cliente (dim_customer)."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_sk
+
+      - name: sales_territory_key
+        description: "Chave substituta para a dimensão de território de vendas (dim_sales_territory)."
+        data_tests:
+          - relationships:
+              to: ref('dim_sales_territory')
+              field: sales_territory_sk
+
+
+      - name: credit_card_key
+        description: "Chave substituta para a dimensão de cartão de crédito (dim_credit_card)."
+        data_tests:
+          - relationships:
+              to: ref('dim_credit_card')
+              field: credit_card_sk
+
+      - name: currency_key
+        description: "Chave substituta para a dimensão de moeda (dim_currency)."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_currency')
+              field: currency_sk
+
+      - name: sales_person_key
+        description: "Chave substituta para a dimensão de vendedor (dim_sales_person)."
+        data_tests:
+          - relationships:
+              to: ref('dim_sales_person')
+              field: sales_person_sk
+
+      - name: store_key
+        description: "Chave substituta para a dimensão de loja (dim_store)."
+        data_tests:
+          - relationships:
+              to: ref('dim_store')
+              field: store_sk
+
+      - name: sales_order_id
+        description: "Dimensão degenerada: Identificador único do pedido de venda."
+        data_tests:
+          - not_null
+
+      - name: sales_order_detail_id
+        description: "Dimensão degenerada: Identificador único da linha do pedido de venda. Esta é a chave de granularidade da tabela de fatos."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sales_order_number
+        description: "Dimensão degenerada: Número do pedido de venda."
+
+      - name: purchase_order_number
+        description: "Dimensão degenerada: Número do pedido de compra do cliente."
+
+      - name: order_quantity
+        description: "Medida: Quantidade de produtos vendidos na linha do pedido."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: unitprice
+        description: "Medida: Preço unitário do produto."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: unitpricediscount
+        description: "Medida: Desconto aplicado ao preço unitário."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: linetotal
+        description: "Medida: Valor total da linha do pedido (quantidade * preço com desconto)."
+        data_tests:
+          - not_null
+
+      - name: subtotal
+        description: "Medida: Subtotal do pedido de venda."
+        data_tests:
+          - not_null
+
+      - name: tax_amount
+        description: "Medida: Valor do imposto sobre o pedido."
+        data_tests:
+          - not_null
+
+      - name: freight
+        description: "Medida: Custo do frete do pedido."
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        description: "Medida: Valor total do pedido (subtotal + imposto + frete)."
+        data_tests:
+          - not_null
+
+      - name: order_date
+        description: "Atributo: Data em que o pedido foi realizado."
+        data_tests:
+          - not_null
+
+      - name: duedate
+        description: "Atributo: Data de vencimento do pagamento do pedido."
+
+      - name: shipdate
+        description: "Atributo: Data de envio do pedido."
+
+      - name: status
+        description: "Atributo: Status atual do pedido (ex: Shipped, In process)."
+
+      - name: online_order
+        description: "Atributo: Indica se o pedido foi feito online ou offline."

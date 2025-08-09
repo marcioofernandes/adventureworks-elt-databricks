@@ -1,0 +1,24 @@
+models:
+  - name: stg_db_person_emailaddress
+    description: "Tabela de associação que armazena os endereços de e-mail para as entidades de negócio (pessoas)."
+    columns:
+      - name: businessentityid
+        description: "Chave estrangeira para a tabela Person. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: emailaddressid
+        description: "Identificador sequencial para o e-mail de uma pessoa. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: emailaddress
+        description: "O endereço de e-mail."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true

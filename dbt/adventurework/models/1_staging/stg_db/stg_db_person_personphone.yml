@@ -1,0 +1,28 @@
+models:
+  - name: stg_db_person_personphone
+    description: "Tabela de associação que armazena os números de telefone para as pessoas, especificando o tipo de telefone (Celular, Casa, Trabalho)."
+    columns:
+      - name: businessentityid
+        description: "Chave estrangeira para a tabela Person. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_person_person')
+              field: businessentityid
+        quote: true
+
+      - name: phonenumber
+        description: "O número de telefone da pessoa."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: phonenumbertypeid
+        description: "Chave estrangeira para a tabela PhoneNumberType. Parte da chave primária composta."
+        data_type: int
+        data_tests:
+          - not_null
+        # Um teste de relacionamento pode ser adicionado aqui quando o modelo stg_db_person_phonenumbertype for criado.
+        quote: true

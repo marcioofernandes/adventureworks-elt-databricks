@@ -1,0 +1,47 @@
+models:
+  - name: stg_db_person_stateprovince
+    description: "Tabela de lookup para estados e províncias."
+    columns:
+      - name: stateprovinceid
+        description: "Chave primária para a tabela de estados/províncias."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: stateprovincecode
+        description: "Código do estado/província."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: countryregioncode
+        description: "Chave estrangeira para a tabela CountryRegion."
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_db_person_countryregion')
+              field: countryregioncode
+        quote: true
+
+      - name: isonlystateprovinceflag
+        description: "Flag que indica se o registro é apenas uma província/estado (1) ou não (0)."
+        data_type: boolean
+        quote: true
+
+      - name: state_province_name
+        description: "Nome do estado ou província."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: territoryid
+        description: "ID do território de vendas ao qual o estado/província pertence. Chave estrangeira para a tabela SalesTerritory."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_person_person
+    description: >
+      Modelo intermediário ephemeral que concatena campos da pessoa para formar o nome completo.
+      Usado para enriquecer modelos como int_sales_orders_enriched.
+
+    columns:
+      - name: businessentityid
+        description: Chave primária da pessoa.
+
+      - name: firstname
+        description: Primeiro nome da pessoa.
+
+      - name: middlename
+        description: Nome do meio (se existir).
+
+      - name: lastname
+        description: Sobrenome.
+
+      - name: suffix
+        description: Sufixo do nome (Jr, Neto, etc).
+
+      - name: complete_name
+        description: Nome completo concatenado, com espaços e sufixo incluídos.
+

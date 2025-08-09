@@ -1,0 +1,87 @@
+models:
+  - name: int_customer_address_enriched
+    description: Modelo intermediário que enriquece informações de clientes com dados de endereço, contato e tipo de cliente (pessoa física ou loja), consolidando informações das tabelas `customer`, `person`, `store`, `address`, entre outras.
+    columns:
+
+      - name: customerid
+        description: Identificador único do cliente.
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: personid
+        description: Identificador da pessoa física associada ao cliente. Nulo para clientes que são lojas.
+        data_type: int
+        quote: true
+
+      - name: storeid
+        description: Identificador da loja associada ao cliente. Nulo para clientes pessoa física.
+        data_type: int
+        quote: true
+
+      - name: customer_name
+        description: Nome do cliente (pessoa ou loja)
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: customer_type
+        description: |-
+          Classificação do cliente com base em sua origem:
+          - 'cliente loja' quando `personid` for nulo
+          - 'cliente pessoa fisica' quando `storeid` for nulo
+          - 'cliente misto' se ambos estiverem presentes
+        data_type: string
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['cliente loja', 'cliente pessoa fisica', 'cliente misto']
+        quote: true
+
+      - name: customer_email
+        description: E-mail da pessoa associada ao cliente. Nulo para clientes do tipo loja.
+        data_type: string
+        quote: true
+
+      - name: phonenumber
+        description: Telefone da pessoa associada ao cliente. Nulo para clientes do tipo loja.
+        data_type: string
+        quote: true
+
+      - name: addressline1
+        description: Linha 1 do endereço do cliente.
+        data_type: string
+        quote: true
+
+      - name: addressline2
+        description: Linha 2 do endereço do cliente.
+        data_type: string
+        quote: true
+
+      - name: city
+        description: Cidade do endereço do cliente.
+        data_type: string
+        quote: true
+
+      - name: state_province_name
+        description: Nome do estado ou província.
+        data_type: string
+        quote: true
+
+      - name: country_name
+        description: Nome do país.
+        data_type: string
+        quote: true
+
+      - name: postalcode
+        description: Código postal
+        data_type: string
+        quote: true
+
+      - name: store_name
+        description: Nome da loja (quando cliente for do tipo loja)
+        data_type: string
+        quote: true

@@ -1,0 +1,39 @@
+models:
+  - name: stg_db_sales_creditcard
+    description: "Tabela de cartões de crédito dos clientes."
+    columns:
+      - name: creditcardid
+        description: "Chave primária para a tabela de cartões de crédito."
+        data_type: int
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+
+      - name: creditcard_name
+        description: "Nome da bandeira do cartão de crédito (ex: Vista, SuperiorCard)."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: cardnumber
+        description: "Número do cartão de crédito."
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: expmonth
+        description: "Mês de expiração do cartão."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
+
+      - name: expyear
+        description: "Ano de expiração do cartão."
+        data_type: int
+        data_tests:
+          - not_null
+        quote: true
