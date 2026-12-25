@@ -37,9 +37,8 @@ class TapAdventureWorkAPI(Tap):
         th.Property(
             "api_url",
             th.StringType,
-            required=True,  # Although it has a default, making it required ensures it's always considered.
+            required=True,  # Informada via TAP_ADVENTUREWORKAPI_API_URL
             description="The base URL for the AdventureWorkAPI service",
-            default="http://18.209.218.63:8080",
         ),
         # th.Property(
         #     "user_agent",

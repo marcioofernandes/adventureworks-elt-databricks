@@ -4,7 +4,7 @@ import datetime
 
 from singer_sdk.testing import get_tap_test_class
 
-from tap_adventureworkapi.tap import Tapadventureworkapi
+from tap_adventureworkapi.tap import TapAdventureWorkAPI
 
 SAMPLE_CONFIG = {
     "start_date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
@@ -13,8 +13,8 @@ SAMPLE_CONFIG = {
 
 
 # Run standard built-in tap tests from the SDK:
-TestTapadventureworkapi = get_tap_test_class(
-    tap_class=Tapadventureworkapi,
+TestTapAdventureWorkAPI = get_tap_test_class(
+    tap_class=TapAdventureWorkAPI,
     config=SAMPLE_CONFIG,
 )
 

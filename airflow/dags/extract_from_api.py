@@ -88,7 +88,8 @@ with DAG(
 
     run_databricks_job = BashOperator(
         task_id="run_job_on_databricks",
-        bash_command=("databricks jobs run-now 1016682778494456"),
+        bash_command=("databricks jobs run-now ${DATABRICKS_JOB_ID_API}"),
+        env=env_vars,
     )
 
     clean_folder_task = PythonOperator(

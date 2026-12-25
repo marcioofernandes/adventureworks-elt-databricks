@@ -1,7 +1,8 @@
 version: 2
 
 sources:
-  - name: dev_marcio_fernandes
+  - name: raw
+    schema: "{{ env_var('DATABRICKS_SCHEMA') }}"
     tables:
       - name: raw_db_person_address
         description: "Contém informações de endereço para pessoas e empresas. Essencial para dados de localização de clientes e fornecedores."

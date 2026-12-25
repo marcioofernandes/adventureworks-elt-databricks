@@ -1,18 +1,46 @@
-# -LH20253-Entrega-do-Desafio-2
+# Pipeline ELT de vendas · Adventure Works
 
-# Arquitetura do ELT da empresa Adventure Works
+Pipeline de ponta a ponta com Meltano, Airflow, Databricks, dbt e Docker.
 
-## Visão Geral do Projeto
+## O problema
 
-Este projeto implementa um pipeline de dados completo seguindo a arquitetura ELT (Extract, Load, Transform) para processar dados da empresa AdventureWorks, provenientes de uma API e de um banco de dados relacional.
+A Adventure Works, empresa fictícia que fabrica e vende bicicletas, tem dados em duas fontes: um banco SQL Server e uma API REST. Para analisar vendas por produto, cliente, território, loja e vendedor, é preciso trazer esses dados para um só lugar, tratá-los e modelá-los.
 
-O fluxo é orquestrado pelo Apache Airflow e utiliza as seguintes tecnologias:
+## Arquitetura
 
-*   **Extract (Extração)**: O **Meltano** é utilizado para extrair os dados brutos de suas fontes originais.
-*   **Load (Carga)**: O Airflow carrega os dados extraídos para o **Databricks Volumes**, nossa camada raw na nuvem.
-*   **Transform (Transformação)**: O **dbt (data build tool)**, executado via Airflow, realiza as transformações diretamente no **Databricks**, que atua como nossa plataforma de Data Lakehouse, convertendo os dados brutos em modelos de dados analíticos e confiáveis no formato Delta Lake.
+![Diagrama da arquitetura](img/diagramaArquitetura.png)
 
-Toda a solução é containerizada com **Docker**, garantindo um ambiente de desenvolvimento e execução consistente e reprodutível.
+1. **Extração:** o Meltano lê o SQL Server (`tap-mssql`) e a API (`tap-adventureworkapi`, um conector próprio) e grava Parquet.
+2. **Carga:** o Airflow envia os arquivos para um Volume do Databricks, e um job os transforma em tabelas Delta.
+3. **Transformação:** o dbt organiza os dados em staging, intermediate e marts, e roda os testes.
+
+## Modelo dimensional
+
+A `fact_sales` tem uma linha por item de pedido. A `fact_monthly_sales` agrega as vendas por mês.
+
+```mermaid
+erDiagram
+    dim_date ||--o{ fact_sales : date_key
+    dim_product ||--o{ fact_sales : product_key
+    dim_customer ||--o{ fact_sales : customer_key
+    dim_sales_territory ||--o{ fact_sales : sales_territory_key
+    dim_credit_card ||--o{ fact_sales : credit_card_key
+    dim_currency ||--o{ fact_sales : currency_key
+    dim_sales_person ||--o{ fact_sales : sales_person_key
+    dim_store ||--o{ fact_sales : store_key
+```
+
+## Reconciliação entre as fontes
+
+Os pedidos existem tanto no banco quanto na API. Dois testes do dbt comparam os identificadores de pedido das duas fontes, no cabeçalho e nos itens, e falham se algum existir em apenas um dos lados. Os modelos `int_compare_*` unem os registros das duas origens.
+
+## Decisões de projeto
+
+- **Conector próprio para a API:** feito com o Singer SDK, com autenticação e paginação por offset.
+- **Camada raw separada:** os arquivos chegam ao Volume antes de virarem tabelas Delta.
+- **Camadas no dbt:** staging em views, marts em tabelas.
+- **Chaves substitutas:** hash gerado por uma macro (`surrogate_key`).
+- **Execução isolada:** Meltano e dbt rodam em containers próprios, acionados pelo Airflow por meio de um Docker socket proxy.
 
 ## Tecnologias Principais
 
@@ -50,12 +78,6 @@ Toda a solução é containerizada com **Docker**, garantindo um ambiente de des
 ```
 
 
-## Visão geral do projeto
-
-![Diagrama da arquitetura](img/diagramaArquitetura.png)
-
-
-
 ## Instalação e configuração inicial
 
 Para executar este projeto, você precisará ter as ferramentas **Docker** e **Docker Compose** instalados em sua máquina. Caso utilize o sistema operacional Windows talvez seja necessário a instalação da ferramenta `Makefile` para automatizar o processo de contrução das imagens Docker.
@@ -63,8 +85,8 @@ Para executar este projeto, você precisará ter as ferramentas **Docker** e **D
 
 1. **Clone o Repositório:**
 ```bash
-git clone https://github.com/MarcioFernandesIndicium/LH20253-Entrega-do-Desafio-2.git
-cd LH20253-Entrega-do-Desafio-2
+git clone https://github.com/marcioofernandes/data-engineering-pipeline.git
+cd data-engineering-pipeline
 ```
 
 2. **Configurar Variáveis de Ambiente (Importante):**
@@ -94,6 +116,8 @@ DATABRICKS_TOKEN=
 DATABRICKS_CATALOG=
 DATABRICKS_SCHEMA=
 DATABRICKS_VOLUME_RAW=
+DATABRICKS_JOB_ID_API=
+DATABRICKS_JOB_ID_DB=
 
 # Caminhos da pasta Data
 API_LOCAL_PATH=
@@ -205,7 +229,7 @@ select:
 
 *   **Databricks**: As transformações e o esquema das tabelas Delta são definidos nos scripts Python através de notebooks dentro do Databricks. Certifique-se de que seu ambiente Databricks esteja configurado para receber os dados e que as permissões de acesso estejam corretas.
 
-No projeto você encontrará um diretório `scrips` e nele terá um modelo base do notebook usado no databricks, sinta-se a vontade para utiliza-lo, basta substituir os parâmetros para o caminho correto no seu databricks
+No projeto você encontrará um diretório `scripts` e nele terá um modelo base do notebook usado no databricks, sinta-se a vontade para utiliza-lo, basta substituir os parâmetros para o caminho correto no seu databricks
 
 ```python
 dbutils.widgets.text("catalog", "", "Catalog")
@@ -226,7 +250,7 @@ Siga as instruções para criação do job:
 * Compute: Serveless ou o cluster de sua preferência.
 * Clique em `criar tarefa` e copie o id do job.
 
-Nas DAGs do Airflow, você deve alterar o comando `bash_command=("databricks jobs run-now 1016682778494456"),`  **altere o id no comando**
+Informe os IDs dos jobs nas variáveis `DATABRICKS_JOB_ID_API` e `DATABRICKS_JOB_ID_DB` do arquivo `.env`.
 
 Feito essas alterações, seu projeto está todo configurado para realizar a extração e carga dos dados provenientes da API e banco de dados da Adventure Works de maneira automatizada.
 

@@ -2,7 +2,7 @@
 
 with source as (
 
-    select * from {{ source('dev_marcio_fernandes', 'raw_api_salesorderdetail') }}
+    select * from {{ source('raw', 'raw_api_salesorderdetail') }}
 
 ),
 

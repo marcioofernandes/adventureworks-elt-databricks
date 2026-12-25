@@ -1,7 +1,8 @@
 version: 2
 
 sources:
-  - name: dev_marcio_fernandes
+  - name: raw
+    schema: "{{ env_var('DATABRICKS_SCHEMA') }}"
     tables:
       - name: raw_api_purchaseorderdetail
         description: "Detalhes de ordem de compras. Essencial para rastrear o histórico de compras de matéria-prima e produtos de fornecedores."
