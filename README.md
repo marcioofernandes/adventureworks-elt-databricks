@@ -85,8 +85,8 @@ Para executar este projeto, você precisará ter as ferramentas **Docker** e **D
 
 1. **Clone o Repositório:**
 ```bash
-git clone https://github.com/marcioofernandes/data-engineering-pipeline.git
-cd data-engineering-pipeline
+git clone https://github.com/marcioofernandes/adventureworks-elt-databricks.git
+cd adventureworks-elt-databricks
 ```
 
 2. **Configurar Variáveis de Ambiente (Importante):**
